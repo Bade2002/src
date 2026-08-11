@@ -1,0 +1,30 @@
+{
+  "configurations": [
+    {
+      "browse": {
+        "databaseFilename": "${default}",
+        "limitSymbolsToIncludedHeaders": false
+      },
+      "includePath": [
+        "/home/pi/Downloads/catkin_ws1/catkin_ws/devel/include/**",
+        "/home/pi/catkin_ws/devel/include/**",
+        "/opt/ros/noetic/include/**",
+        "/home/pi/catkin_ws/src/bumperbot_controller/include/**",
+        "/home/pi/catkin_ws/src/bumperbot_examples/include/**",
+        "/home/pi/Downloads/catkin_ws1/catkin_ws/src/hector_slam-noetic-devel/hector_geotiff/include/**",
+        "/home/pi/Downloads/catkin_ws1/catkin_ws/src/hector_slam-noetic-devel/hector_map_tools/include/**",
+        "/home/pi/Downloads/catkin_ws1/catkin_ws/src/hector_slam-noetic-devel/hector_mapping/include/**",
+        "/home/pi/Downloads/catkin_ws1/catkin_ws/src/hector_slam-noetic-devel/hector_marker_drawing/include/**",
+        "/home/pi/Downloads/catkin_ws1/catkin_ws/src/robot_desc/include/**",
+        "/home/pi/Downloads/catkin_ws1/catkin_ws/src/robot_nav/include/**",
+        "/usr/include/**"
+      ],
+      "name": "ROS",
+      "intelliSenseMode": "gcc-x64",
+      "compilerPath": "/usr/bin/gcc",
+      "cStandard": "gnu11",
+      "cppStandard": "c++14"
+    }
+  ],
+  "version": 4
+}

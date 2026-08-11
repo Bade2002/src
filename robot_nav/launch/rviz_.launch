@@ -1,0 +1,17 @@
+
+<launch>
+    <arg name="urdf_file" default="$(find robot_nav)/URDF/robot.urdf"/>
+    <arg name="map_file" default="$(find robot_nav)/maps/map11.yaml"/>
+   
+    <!-- Robot Description -->
+    <param name="robot_description" textfile="$(arg urdf_file)"/>
+    <node name="robot_state_publisher" pkg="robot_state_publisher"
+type="robot_state_publisher"/>
+    <node name="joint_state_publisher" pkg="joint_state_publisher"
+type="joint_state_publisher" />
+    <node name="map_server" pkg="map_server" type="map_server" args="$(arg
+map_file)" output="screen"/>
+    <node pkg="rviz" type="rviz" name="rviz" args="-d $(find robot_nav)/config/real_robot.rviz"/>
+    
+
+</launch>

@@ -1,0 +1,12 @@
+{
+    "python.autoComplete.extraPaths": [
+        "/home/pi/Downloads/catkin_ws1/catkin_ws/devel/lib/python3/dist-packages",
+        "/home/pi/catkin_ws/devel/lib/python3/dist-packages",
+        "/opt/ros/noetic/lib/python3/dist-packages"
+    ],
+    "python.analysis.extraPaths": [
+        "/home/pi/Downloads/catkin_ws1/catkin_ws/devel/lib/python3/dist-packages",
+        "/home/pi/catkin_ws/devel/lib/python3/dist-packages",
+        "/opt/ros/noetic/lib/python3/dist-packages"
+    ]
+}

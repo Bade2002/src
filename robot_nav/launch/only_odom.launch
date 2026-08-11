@@ -1,0 +1,48 @@
+
+<launch>
+    <!-- Arguments -->
+    <arg name="map_file" default="$(find robot_nav)/maps/map11.yaml"/>
+    <arg name="config_path" default="$(find robot_nav)/config"/>
+    <arg name="urdf_file" default="$(find robot_nav)/URDF/robot.urdf"/>
+
+    <!-- Robot Description -->
+    <param name="robot_description" textfile="$(arg urdf_file)"/>
+    <node name="robot_state_publisher" pkg="robot_state_publisher"
+type="robot_state_publisher"/>
+    <node name="joint_state_publisher" pkg="joint_state_publisher"
+type="joint_state_publisher" unless="$(eval arg('urdf_file') == '')"/>
+
+   
+
+ 
+
+    <!-- Map Server -->
+    <node name="map_server" pkg="map_server" type="map_server" args="$(arg
+map_file)" output="screen"/>
+
+
+	<node pkg="rviz" type="rviz" name="rviz" args="-d $(find robot_nav)/config/real_robot.rviz"/>
+    
+
+    <!-- AMCL -->
+   
+
+    <node pkg="rosserial_python" type="serial_node.py" name="arduino"
+output="screen">
+  <param name="port" value="/dev/ttyUSB0"/> <!-- Adjust as needed -->
+  <!--<param name="baud"  value="115200"/>-->
+    </node>
+
+
+
+   
+
+    <!-- Move Base -->
+    
+
+    <!-- Optional: PS5 Teleop -->
+    <!--
+    <node pkg="your_teleop_pkg" type="ps5_teleop_node" name="ps5_teleop"
+output="screen"/>
+    -->
+</launch>

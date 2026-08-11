@@ -1,0 +1,19 @@
+amcl:
+  odom_model_type: "diff"  # Differential-drive robot
+  odom_alpha1: 0.2  # Rotational noise
+  odom_alpha2: 0.2  # Rotational noise from translation
+  odom_alpha3: 0.2  # Translational noise
+  odom_alpha4: 0.2  # Translational noise from rotation
+  transform_tolerance: 0.2  # Matches costmap
+  gui_publish_rate: 10.0
+  laser_max_beams: 30  # Optimize for RPLidar
+  min_particles: 200  # Reduced for efficiency
+  max_particles: 2000
+  recovery_alpha_slow: 0.001
+  recovery_alpha_fast: 0.1
+  update_min_d: 0.2  # Min distance for update
+  update_min_a: 0.5  # Min angle for update
+  resample_interval: 1
+  laser_model_type: "likelihood_field"
+  laser_z_hit: 0.95
+  laser_z_rand: 0.05

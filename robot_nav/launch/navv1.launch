@@ -1,0 +1,89 @@
+
+<launch>
+    <!-- Arguments -->
+    <arg name="map_file" default="$(find robot_nav)/maps/map11.yaml"/>
+    <arg name="config_path" default="$(find robot_nav)/config"/>
+    <arg name="urdf_file" default="$(find robot_nav)/URDF/robot.urdf"/>
+
+    <!-- Robot Description -->
+    <param name="robot_description" textfile="$(arg urdf_file)"/>
+    <node name="robot_state_publisher" pkg="robot_state_publisher"
+type="robot_state_publisher"/>
+    <node name="joint_state_publisher" pkg="joint_state_publisher"
+type="joint_state_publisher" unless="$(eval arg('urdf_file') == '')"/>
+
+    <!-- RPLidar Node -->
+    <node pkg="rplidar_ros" type="rplidarNode" name="rplidar_node"
+output="screen">
+        <param name="serial_port" value="/dev/ttyUSB0"/>  <!-- Adjust as
+needed -->
+        <param name="frame_id" value="rplidar"/>
+        <param name="angle_compensate" value="true"/>
+        <param name="scan_mode" value="Standard"/>
+        <remap from="scan" to="/scan"/>
+    </node>
+
+ 
+
+    <!-- Map Server -->
+    <node name="map_server" pkg="map_server" type="map_server" args="$(arg
+map_file)" output="screen"/>
+
+
+	<node pkg="rviz" type="rviz" name="rviz" args="-d $(find robot_nav)/config/real_robot.rviz"/>
+    
+
+    <!-- AMCL -->
+    <node pkg="amcl" type="amcl" name="amcl" output="screen">
+        <param name="use_map_topic" value="true"/>
+        <param name="odom_frame_id" value="odom"/>
+        <param name="base_frame_id" value="base_link"/>
+        <param name="global_frame_id" value="map"/>
+        <rosparam file="$(arg config_path)/amcl_config.yaml"
+command="load"/>
+    </node>
+
+    <node pkg="rosserial_python" type="serial_node.py" name="arduino"
+output="screen">
+  <param name="port" value="/dev/ttyUSB1"/> <!-- Adjust as needed -->
+  <!--<param name="baud"  value="115200"/>-->
+    </node>
+
+    <node pkg="tf" type="static_transform_publisher"
+name="odom_to_base_link"
+      args="0 0 0 0 0 0 odom base_link 50"/>
+
+   
+
+    <!-- Move Base -->
+    <node pkg="move_base" type="move_base" respawn="false" name="move_base"
+output="screen">
+        <param name="base_global_planner"
+value="global_planner/GlobalPlanner"/>
+        <param name="base_local_planner"
+value="dwa_local_planner/DWAPlannerROS"/>
+        <param name="controller_frequency" value="10.0"/>
+        <param name="controller_patience" value="15.0"/>
+        <param name="planner_frequency" value="1.0"/>
+        <param name="planner_patience" value="5.0"/>
+        <param name="oscillation_timeout" value="10.0"/>
+        <param name="oscillation_distance" value="0.2"/>
+        <param name="conservative_reset_dist" value="0.5"/>
+        <rosparam file="$(arg config_path)/costmap_common_params.yaml"
+command="load" ns="global_costmap"/>
+        <rosparam file="$(arg config_path)/costmap_common_params.yaml"
+command="load" ns="local_costmap"/>
+        <rosparam file="$(arg config_path)/global_costmap_params.yaml"
+command="load"/>
+        <rosparam file="$(arg config_path)/local_costmap_params.yaml"
+command="load"/>
+        <rosparam file="$(arg config_path)/base_local_planner_params.yaml"
+command="load"/>
+    </node>
+
+    <!-- Optional: PS5 Teleop -->
+    <!--
+    <node pkg="your_teleop_pkg" type="ps5_teleop_node" name="ps5_teleop"
+output="screen"/>
+    -->
+</launch>
